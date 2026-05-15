@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alongli — Stay on the track</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Archivo+Black&family=Archivo:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="page">
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo-nav">
+      <img src="logooooooooooo.png" alt="Alongli logo" id="navLogo"/>
+      <span class="logo-text">Alongli</span>
+    </div>
+    <span class="tab active">Intro</span>
+    <span class="tab disabled">Journey</span>
+    <span class="tab disabled">Log</span>
+  </nav>
+
+  <!-- SCENE SVG -->
+  <svg id="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"
+       xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="triGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%"   stop-color="#c4b8f5"/>
+        <stop offset="50%"  stop-color="#8a7edc"/>
+        <stop offset="100%" stop-color="#5a4fb8"/>
+      </linearGradient>
+      <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%"  stop-color="#d4ceff" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#7b6fd4" stop-opacity="0.5"/>
+      </linearGradient>
+    </defs>
+
+    <!-- perspective lines top-left -->
+    <g stroke="rgba(168,155,232,0.08)" stroke-width="1" fill="none">
+      <line x1="-40" y1="0"   x2="460" y2="450"/>
+      <line x1="-40" y1="80"  x2="460" y2="450"/>
+      <line x1="-40" y1="160" x2="460" y2="450"/>
+      <line x1="-40" y1="240" x2="460" y2="450"/>
+      <line x1="-40" y1="320" x2="460" y2="450"/>
+      <line x1="0"   y1="-20" x2="460" y2="450"/>
+      <line x1="100" y1="-20" x2="460" y2="450"/>
+      <line x1="200" y1="-20" x2="460" y2="450"/>
+      <line x1="300" y1="-20" x2="460" y2="450"/>
+    </g>
+
+    <!-- bold L-bracket -->
+    <polyline points="0,280 240,280 240,80 460,80"
+              stroke="rgba(196,184,245,0.5)" stroke-width="6" fill="none" stroke-linejoin="miter"/>
+    <polyline points="0,300 255,300 255,65 460,65"
+              stroke="rgba(168,155,232,0.16)" stroke-width="1.5" fill="none"/>
+    <polyline points="0,320 270,320 270,50 460,50"
+              stroke="rgba(168,155,232,0.07)" stroke-width="1" fill="none"/>
+
+    <!-- red zone -->
+    <rect x="420" y="40" width="720" height="380"
+          fill="none" stroke="rgba(180,80,80,0.22)" stroke-width="0.8" stroke-dasharray="6 4"/>
+    <text x="470" y="72"
+          font-family="'Space Mono', monospace" font-size="11"
+          fill="rgba(200,100,100,0.5)" letter-spacing="2">RED ZONE — 2ND LAYER</text>
+
+    <!-- horizontal rail -->
+    <line x1="460" y1="450" x2="1460" y2="450"
+          stroke="rgba(196,184,245,0.85)" stroke-width="3"/>
+    <line x1="460" y1="438" x2="1460" y2="438"
+          stroke="rgba(168,155,232,0.18)" stroke-width="1"/>
+    <line x1="460" y1="462" x2="1460" y2="462"
+          stroke="rgba(168,155,232,0.18)" stroke-width="1"/>
+    <g stroke="rgba(168,155,232,0.25)" stroke-width="1.5">
+      <line x1="520"  y1="438" x2="520"  y2="462"/>
+      <line x1="600"  y1="438" x2="600"  y2="462"/>
+      <line x1="680"  y1="438" x2="680"  y2="462"/>
+      <line x1="760"  y1="438" x2="760"  y2="462"/>
+      <line x1="840"  y1="438" x2="840"  y2="462"/>
+      <line x1="920"  y1="438" x2="920"  y2="462"/>
+      <line x1="1000" y1="438" x2="1000" y2="462"/>
+      <line x1="1080" y1="438" x2="1080" y2="462"/>
+      <line x1="1160" y1="438" x2="1160" y2="462"/>
+      <line x1="1240" y1="438" x2="1240" y2="462"/>
+      <line x1="1320" y1="438" x2="1320" y2="462"/>
+      <line x1="1400" y1="438" x2="1400" y2="462"/>
+    </g>
+
+    <!-- GOAL STAR top-right (from logo / croquis) -->
+    <g transform="translate(1300, 50)">
+      <path d="M60,0 L67,53 L120,60 L67,67 L60,120 L53,67 L0,60 L53,53 Z"
+            fill="url(#starGrad)" stroke="rgba(212,206,255,0.65)" stroke-width="0.8"/>
+      <text x="60" y="148" text-anchor="middle"
+            font-family="'Space Mono', monospace" font-size="10"
+            fill="rgba(196,184,245,0.4)" letter-spacing="2">GOAL</text>
+    </g>
+
+    <!-- triangle + squiggles bottom-left (from croquis) — now purple/lavender -->
+    <polygon points="0,900 380,900 0,620"
+             fill="rgba(90,70,180,0.08)" stroke="rgba(196,184,245,0.35)" stroke-width="2.5"/>
+    <polygon points="0,900 340,900 0,660"
+             fill="none" stroke="rgba(168,155,232,0.1)" stroke-width="1"/>
+    <g stroke="#a89be8" stroke-width="2" fill="none" opacity="0.65">
+      <path d="M15,870 Q40,848 65,870 Q90,892 115,870 Q140,848 165,870 Q190,892 215,870 Q235,852 255,866"/>
+      <path d="M15,842 Q40,820 65,842 Q90,864 115,842 Q140,820 162,838 Q182,854 200,842"/>
+      <path d="M15,814 Q40,792 65,814 Q90,836 110,816 Q130,798 148,812"/>
+      <path d="M15,786 Q38,764 60,784 Q82,804 100,786 Q118,768 132,780"/>
+      <path d="M15,758 Q35,738 55,756 Q72,772 88,758"/>
+      <path d="M15,730 Q32,712 48,728 Q62,742 72,732"/>
+      <path d="M15,702 Q28,686 42,700"/>
+      <path d="M15,674 Q24,661 34,672"/>
+    </g>
+    <text x="210" y="780"
+          font-family="'Space Mono', monospace" font-size="10"
+          fill="rgba(196,184,245,0.28)" letter-spacing="1">Decoration</text>
+
+    <!-- purple dot (button marker on rail) -->
+    <circle cx="660" cy="450" r="6" fill="#a89be8" opacity="0.9"/>
+    <circle cx="660" cy="450" r="10" fill="none" stroke="#a89be8" stroke-width="0.8" opacity="0.4"/>
+
+  </svg>
+
+  <!-- HERO TEXT -->
+  <div class="hero">
+    <h1 class="hero-title">Stay on<br>the track.</h1>
+  </div>
+
+  <!-- GOAL STAR - The destination for the ball -->
+  <div id="goalStar" class="goal-star">
+    <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50,5 L61,38 L95,38 L67,58 L79,92 L50,72 L21,92 L33,58 L5,38 L39,38 Z" 
+            fill="#e8e4ff" stroke="#7b6fd4" stroke-width="2" filter="url(#starGlow)"/>
+      <defs>
+        <filter id="starGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- ANIMATED TRAIN (purple/lavender tinted) -->
+  <div id="trainWrap">
+    <svg width="180" height="50" viewBox="0 0 180 50" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2"  y="10" width="130" height="26" rx="3" fill="#d4ceff" opacity="0.92"/>
+      <rect x="8"  y="16" width="20" height="13" rx="1" fill="#080810" opacity="0.55"/>
+      <rect x="34" y="16" width="20" height="13" rx="1" fill="#080810" opacity="0.55"/>
+      <rect x="60" y="16" width="20" height="13" rx="1" fill="#080810" opacity="0.55"/>
+      <rect x="86" y="16" width="20" height="13" rx="1" fill="#080810" opacity="0.55"/>
+      <path d="M132,12 L152,20 L152,30 L132,38 Z" fill="#a89be8"/>
+      <rect x="150" y="20" width="14" height="10" rx="1" fill="#a89be8"/>
+      <circle cx="20"  cy="38" r="6" fill="none" stroke="#080810" stroke-width="2.5"/>
+      <circle cx="52"  cy="38" r="6" fill="none" stroke="#080810" stroke-width="2.5"/>
+      <circle cx="84"  cy="38" r="6" fill="none" stroke="#080810" stroke-width="2.5"/>
+      <circle cx="116" cy="38" r="6" fill="none" stroke="#080810" stroke-width="2.5"/>
+      <circle cx="154" cy="38" r="5" fill="none" stroke="#a89be8" stroke-width="2.5"/>
+      <circle cx="168" cy="14" r="4"   fill="rgba(196,184,245,0.25)"/>
+      <circle cx="175" cy="9"  r="2.5" fill="rgba(196,184,245,0.12)"/>
+    </svg>
+  </div>
+
+  <!-- PULSE RINGS under triangle -->
+  <div class="pulse-ellipse"></div>
+  <div class="pulse-ellipse" style="bottom:72px;left:50%;transform:translateX(-50%);position:absolute;z-index:9;width:130px;height:24px;border-radius:50%;border:1.5px solid rgba(168,155,232,0.4);animation:pulseRing 2s ease-out infinite;animation-delay:.7s;pointer-events:none;"></div>
+  <div class="pulse-ellipse" style="bottom:72px;left:50%;transform:translateX(-50%);position:absolute;z-index:9;width:130px;height:24px;border-radius:50%;border:1.5px solid rgba(168,155,232,0.3);animation:pulseRing 2s ease-out infinite;animation-delay:1.4s;pointer-events:none;"></div>
+
+  <!-- 3D TRIANGLE BUTTON -->
+  <button id="triBtn" onclick="openModal()" aria-label="Start your journey">
+    <div class="tri-3d">
+      <svg class="tri-svg" width="160" height="140" viewBox="0 0 160 140">
+        <!-- 3D effect: side faces (simulated) -->
+        <!-- Right face (lighter) -->
+        <polygon points="80,8 152,132 116,140" fill="rgba(130,110,230,0.6)" />
+        <!-- Left face (darker) -->
+        <polygon points="80,8 8,132 44,140" fill="rgba(70,52,165,0.82)" />
+        <!-- Bottom face -->
+        <polygon points="44,140 116,140 152,132 8,132" fill="rgba(100,85,200,0.5)" />
+        <!-- Front face -->
+        <polygon points="80,8 8,132 152,132" fill="url(#triGradBtn)" />
+        <!-- Edge highlights -->
+        <polyline points="80,8 8,132" stroke="rgba(212,206,255,0.5)" stroke-width="1" fill="none"/>
+        <polyline points="80,8 152,132" stroke="rgba(212,206,255,0.8)" stroke-width="1.5" fill="none"/>
+        <line x1="8" y1="132" x2="152" y2="132" stroke="rgba(212,206,255,0.35)" stroke-width="1" />
+        <!-- Shine on top point -->
+        <circle cx="80" cy="8" r="3" fill="rgba(255,255,255,0.6)" />
+        <defs>
+          <linearGradient id="triGradBtn" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%"   stop-color="#e0d8ff" stop-opacity="0.95"/>
+            <stop offset="40%"  stop-color="#9d90e8" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#5a4fb8" stop-opacity="0.85"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <span class="tri-label">Start your journey</span>
+  </button>
+
+  <!-- MODAL -->
+  <div id="overlay">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="prog-track">
+        <div class="prog-fill" id="progFill" style="width:25%"></div>
+      </div>
+      <p class="step-label" id="stepLabel">Step 1 of 4 — Set your destination</p>
+      <h2 class="modal-title" id="modalTitle">What are you<br>working toward?</h2>
+
+      <!-- Step 1 -->
+      <div class="step-panel active" id="s1">
+        <div class="field">
+          <label>Your goal</label>
+          <input type="text" id="goalInput" placeholder="e.g. Run a marathon, finish the novel…"/>
+        </div>
+        <button class="submit" onclick="goStep(2)">Next →</button>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-panel" id="s2">
+        <div class="field">
+          <label>Duration (days)</label>
+          <input type="number" id="daysInput" placeholder="e.g. 30" min="1" max="365"/>
+        </div>
+        <button class="submit" onclick="goStep(3)">Next →</button>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-panel" id="s3">
+        <div class="field">
+          <label>Pick your train color</label>
+          <div class="swatch-row">
+            <div class="swatch sel" style="background:#a89be8" onclick="pickColor(this)"></div>
+            <div class="swatch"     style="background:#d4ceff" onclick="pickColor(this)"></div>
+            <div class="swatch"     style="background:#e0aaee" onclick="pickColor(this)"></div>
+            <div class="swatch"     style="background:#4ec97a" onclick="pickColor(this)"></div>
+            <div class="swatch"     style="background:#6fa3ef" onclick="pickColor(this)"></div>
+            <div class="swatch"     style="background:#f0ede6" onclick="pickColor(this)"></div>
+          </div>
+        </div>
+        <button class="submit" onclick="goStep(4)">Next →</button>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step-panel" id="s4">
+        <div class="field">
+          <label>Add a notebook? (optional)</label>
+          <p style="font-size:13px;color:rgba(240,237,230,.38);margin-bottom:12px;line-height:1.6">
+            An open space for your own notes along the way.
+          </p>
+          <div class="nb-row">
+            <button class="nb-btn" id="nbEnable" onclick="toggleNb('enable')">Enable</button>
+            <button class="nb-btn active" id="nbSkip" onclick="toggleNb('skip')">Skip</button>
+          </div>
+        </div>
+        <button class="submit green" onclick="launchJourney()">Board the train ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PHASE 3: SIDE PULL TAB ========== -->
+
+  <!-- Side Pull Tab (appears after journey creation) -->
+  <div id="sidePullTab" class="side-pull-tab" style="display: none;">
+    <div class="pull-handle">
+      <span class="pull-text">PULL</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="pull-arrow">
+        <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="pull-content">
+      <div class="goal-tabs-container" id="goalTabsContainer">
+        <!-- Goal tabs will appear here dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Home Icon (floating) -->
+  <div id="homeIcon" class="home-icon" style="display: none;">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 12L5 10M5 10L12 3L19 10M5 10V20C5 20.5523 5.44772 21 6 21H9M19 10L21 12M19 10V20C19 20.5523 18.5523 21 18 21H15M9 21C9 20.4477 9.44772 20 10 20H14C14.5523 20 15 20.4477 15 21M9 21H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M12 15V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- ========== REDESIGNED TRAIN PAGE ========== -->
+
+  <!-- Train Page (Journey View) -->
+  <div id="trainPage" class="train-page">
+    
+    <!-- Progress Header -->
+    <div class="train-progress-header" id="trainProgressHeader">
+      <div class="train-goal-name" id="trainGoalName">My Goal</div>
+      <div class="train-progress-text" id="trainProgressText">Stop 1 / 30</div>
+    </div>
+    
+    <!-- Horizontal Track Container -->
+    <div class="track-container">
+      <!-- Track Line -->
+      <div class="track-line"></div>
+      
+      <!-- Stops -->
+      <div class="track-stops" id="trackStops">
+        <!-- Stops will be generated dynamically -->
+      </div>
+      
+      <!-- Star at end of track -->
+      <div class="track-star">
+        <svg width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50,5 L61,38 L95,38 L67,58 L79,92 L50,72 L21,92 L33,58 L5,38 L39,38 Z" 
+                fill="#e8e4ff" stroke="#7b6fd4" stroke-width="2"/>
+        </svg>
+      </div>
+      
+      <!-- Train on Track -->
+      <div class="train-on-track" id="trainOnTrack">
+        <div class="train-body">
+          <!-- Smoke -->
+          <div class="train-smoke">
+            <div class="smoke-particle"></div>
+            <div class="smoke-particle"></div>
+            <div class="smoke-particle"></div>
+          </div>
+          
+          <!-- Chimney -->
+          <div class="train-chimney"></div>
+          
+          <!-- Main train car -->
+          <div class="train-main" id="trainMain">
+            <!-- Windows -->
+            <div class="train-window"></div>
+            <div class="train-window"></div>
+            <div class="train-window"></div>
+            <div class="train-window"></div>
+            
+            <!-- Front Light -->
+            <div class="train-light"></div>
+          </div>
+          
+          <!-- Wheels -->
+          <div class="train-wheels">
+            <div class="train-wheel"></div>
+            <div class="train-wheel"></div>
+            <div class="train-wheel"></div>
+            <div class="train-wheel"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Congratulations Overlay -->
+    <div class="congrats-overlay" id="congratsOverlay">
+      <div class="congrats-content">
+        <div class="congrats-emoji">🏆</div>
+        <div class="congrats-title">Congratulations!</div>
+        <div class="congrats-message" id="congratsGoalName">You completed your goal!</div>
+      </div>
+    </div>
+    
+  </div>
+
+  <!-- Effort Button (appears after journey is active) -->
+  <button id="effortBtn" class="effort-button" style="display: none;">
+    <svg width="40" height="40" viewBox="0 0 40 40">
+      <polygon points="20,5 35,30 5,30" fill="var(--accent)" stroke="var(--purple2)" stroke-width="1.5"/>
+    </svg>
+    <span>EFFORT</span>
+  </button>
+
+  <!-- Effort Modal (3 balls selection) -->
+  <div id="effortModal" class="effort-modal">
+    <div class="effort-modal-content">
+      <button class="effort-close" onclick="closeEffortModal()">✕</button>
+      <p class="effort-title">How much effort today?</p>
+      <div class="balls-container">
+        <div class="effort-ball small" data-effort="low">
+          <div class="ball"></div>
+          <span>Low</span>
+        </div>
+        <div class="effort-ball medium" data-effort="medium">
+          <div class="ball"></div>
+          <span>Medium</span>
+        </div>
+        <div class="effort-ball large" data-effort="high">
+          <div class="ball"></div>
+          <span>High</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
